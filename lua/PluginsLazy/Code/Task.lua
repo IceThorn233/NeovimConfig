@@ -13,12 +13,44 @@ return {
         end,
     },
     {
+        "https://codeberg.org/Jorenar/nvim-dap-disasm.git",
+        dependencies = {
+            "https://codeberg.org/mfussenegger/nvim-dap.git",
+            {
+                "https://github.com/igorlfs/nvim-dap-view.git",
+                optional = true,
+                opts = {
+                    winbar = {
+                        sections = {
+                            "disassembly",
+                        },
+                    },
+                },
+            },
+        },
+        opts = {
+            dapview_register = true,
+        },
+    },
+    {
         "https://github.com/igorlfs/nvim-dap-view.git",
+        dependencies = {
+            "https://codeberg.org/mfussenegger/nvim-dap.git",
+        },
         opts = {
             winbar = {
                 show = true,
                 -- You can add a "console" section to merge the terminal with the other views
-                sections = { "watches", "scopes", "exceptions", "breakpoints", "threads", "repl", "console" },
+                sections = {
+                    "watches",
+                    "scopes",
+                    "exceptions",
+                    "breakpoints",
+                    "threads",
+                    "repl",
+                    "console",
+                    "disassembly",
+                },
                 default_section = "watches",
                 -- Append hints with keymaps within the labels
                 show_keymap_hints = true,
@@ -89,6 +121,10 @@ return {
         },
     },
     {
+        "https://github.com/theHamsta/nvim-dap-virtual-text.git",
+        opts = {},
+    },
+    {
         "https://github.com/stevearc/overseer.nvim.git",
         opts = {},
     },
@@ -128,6 +164,20 @@ return {
                 dap = {},
             },
         },
+    },
+    {
+        "https://github.com/hrsh7th/nvim-cmp.git",
+        optional = true,
+        dependencies = {
+            "https://github.com/rcarriga/cmp-dap.git",
+        },
+        opts = function(_, opts)
+            require("cmp").setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
+                sources = {
+                    { name = "dap" },
+                },
+            })
+        end,
     },
     {
         "https://github.com/stevearc/resession.nvim.git",

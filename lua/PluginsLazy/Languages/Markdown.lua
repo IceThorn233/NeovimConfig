@@ -23,4 +23,10 @@ return {
             table.insert(opts.ensure_installed, "markdownlint-cli2")
         end,
     },
+    {
+        "https://codeberg.org/mfussenegger/nvim-lint.git",
+        opts = {
+            ["markdown"] = { "markdownlint-cli2" },
+        },
+    },
 }

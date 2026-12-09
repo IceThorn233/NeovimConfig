@@ -32,6 +32,10 @@ return {
         },
     },
     {
+        "https://github.com/admica/KeymapViewer.git",
+        opts = {},
+    },
+    {
         "https://github.com/brenoprata10/nvim-highlight-colors.git",
         envnt = "BufEnter",
         lazy = true,
@@ -40,10 +44,9 @@ return {
     {
         "https://github.com/folke/which-key.nvim.git",
         lazy = false,
-        opts = {
-            preset = "helix",
-            loop = true,
-        },
+        enabled = false,
+        opts = {},
+        config = function() end,
     },
     {
         "https://github.com/nvim-mini/mini.surround.git",
@@ -187,7 +190,7 @@ return {
             "https://github.com/MunifTanjim/nui.nvim",
             "https://github.com/nvim-tree/nvim-web-devicons",
         },
-        lazy = true,
+        lazy = false,
         opts = {
             source_selector = {
                 winbar = true,
@@ -247,7 +250,7 @@ return {
                 right_mouse_command = nil,
                 -- middle_mouse_command = "Bdelete! %d",
                 -- close_command = "Bdelete! %d",
-                separator_style = "padded_slant",
+                separator_style = "thin",
                 tab_size = 10,
                 max_name_length = 20,
                 indicator = {
@@ -492,5 +495,9 @@ return {
                 },
             },
         },
+    },
+    {
+        "https://github.com/j-hui/fidget.nvim.git",
+        opts = {},
     },
 }

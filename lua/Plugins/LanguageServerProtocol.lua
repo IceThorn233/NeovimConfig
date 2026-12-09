@@ -70,15 +70,6 @@ function M.Load(GlobalPluginOptions)
             Condition = PluginOptions.EnableNVimCmp and not PluginOptions.EnableBlinkCmp,
         },
         {
-            Source = "https://github.com/L3MON4D3/cmp-luasnip-choice.git",
-            Condition = PluginOptions.EnableNVimCmp and not PluginOptions.EnableBlinkCmp,
-            Configura = function()
-                require("cmp_luasnip_choice").setup({
-                    auto_open = true, -- Automatically open nvim-cmp on choice node (default: true)
-                })
-            end,
-        },
-        {
             Source = "https://github.com/hrsh7th/cmp-nvim-lsp.git",
             Condition = PluginOptions.EnableNVimCmp and not PluginOptions.EnableBlinkCmp,
         },

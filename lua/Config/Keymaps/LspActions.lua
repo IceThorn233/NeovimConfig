@@ -26,4 +26,7 @@ else
     API.LspRename = vim.lsp.buf.rename
 end
 
+if pcall(require, "live-rename") then
+    API.LspRename = require("live-rename").rename
+end
 return API

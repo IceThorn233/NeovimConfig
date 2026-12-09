@@ -37,6 +37,7 @@ local HasTelescope = CheckIfTheModuleExists("telescope")
 local HasSmartSplit = CheckIfTheModuleExists("smart-splits")
 local HasResession = CheckIfTheModuleExists("resession")
 local HasBetterTerm = CheckIfTheModuleExists("betterTerm")
+local HasNeogit = CheckIfTheModuleExists("neogit")
 
 if HasMiniFile then
     vim.keymap.set(
@@ -353,6 +354,9 @@ if HasTreesitterTextobjects then
         GenerateMoveFunction(false, false, "@parameter.inner", "textobjects"),
         { desc = "Goto next parameter start." }
     )
+end
+if HasNeogit then
+    vim.keymap.set("n", "<C-c>g", "<CMD>Neogit<CR>", { desc = "Neogit" })
 end
 if CheckIfTheModuleExists("leap") then
     vim.keymap.set({ "x", "o" }, "ar", "<Plug>(leap-visit-text-object)")

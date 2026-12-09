@@ -125,6 +125,7 @@ return {
             require("cmake-tools").setup(opts)
         end,
     },
+    {},
     {
         "https://github.com/Blackcyan30/nvim-doccomment-tags.git",
         lazy = true,

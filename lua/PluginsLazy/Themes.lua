@@ -28,6 +28,11 @@ return {
                 background = true,
             },
         },
+        custom_highlights = function(colors)
+            return {
+                ["CmpItemMenu"] = { fg = colors.sky },
+            }
+        end,
         integrations = {
             cmp = true,
             alpha = true,

@@ -42,6 +42,10 @@ return {
         end,
     },
     {
+        "https://github.com/saecki/live-rename.nvim.git",
+        opts = {},
+    },
+    {
         "https://github.com/rshkarin/mason-nvim-lint.git",
         opts = {},
     },

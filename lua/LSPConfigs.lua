@@ -52,6 +52,7 @@ vim.api.nvim_set_hl(0, '@lsp.mod.inactive', { link = 'Comment', default = true }
 --         )
 --     end,
 -- })
+
 vim.lsp.config("emmylua_ls", {
     on_init = function(Client)
         -- If the workspace has its own emmylua_ls/lua_ls config file, defer to it.
