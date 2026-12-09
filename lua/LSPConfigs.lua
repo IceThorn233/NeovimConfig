@@ -20,7 +20,6 @@ vim.lsp.enable({
     "lemminx",
     "neocmake",
     "yamlls",
-    "clice",
 })
 vim.lsp.config("bashls", {
     filetypes = {
@@ -31,7 +30,7 @@ vim.lsp.config("bashls", {
         "ksh",
     },
 })
-vim.api.nvim_set_hl(0, '@lsp.mod.inactive', { link = 'Comment', default = true })
+vim.api.nvim_set_hl(0, "@lsp.mod.inactive", { link = "Comment", default = true })
 -- vim.api.nvim_create_autocmd("LspAttach", {
 --     callback = function(args)
 --         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
@@ -128,7 +127,6 @@ vim.lsp.config("lua_ls", {
     },
 })
 
--- local HasSchemaStore = CheckIfTheModuleExists("schemastore")
 local HasOmniSharpExtended = CheckIfTheModuleExists("omnisharp_extended")
 vim.lsp.config("lua_ls", {})
 if HasOmniSharpExtended then
@@ -180,37 +178,6 @@ if HasOmniSharpExtended then
         },
     })
 end
-vim.lsp.config("clangd", {
-    cmd = {
-        "clangd",
-        "--background-index",
-        "--clang-tidy",
-        "--header-insertion=never",
-        "--completion-parse=auto",
-        "--completion-style=bundled",
-        "--function-arg-placeholders",
-        "--fallback-style=microsoft",
-        "--pch-storage=memory",
-        "--function-arg-placeholders=false",
-    },
-    init_options = {
-        usePlaceholders = true,
-        completeUnimported = true,
-        clangdFileStatus = true,
-    },
-})
-vim.lsp.config("ccls", {
-    -- single_file_support = true,
-    init_options = {
-        compilationDatabaseDirectory = "build",
-        cache = {
-            directory = ".cache/ccls",
-        },
-        index = {
-            threads = 32,
-        },
-    },
-})
 vim.lsp.config("lemminx", {
     settings = {
         xml = {
@@ -224,19 +191,7 @@ vim.lsp.config("lemminx", {
             validation = {
                 enable = false,
             },
-            catalogs = {
-                vim.fn.stdpath("config") .. "/Schema/XML/StandardCatalog.xml",
-            },
-            fileAssociations = {
-                {
-                    pattern = "**/*.{props,targets,csproj,esproj,proj}",
-                    systemId = "https://fastly.jsdelivr.net/gh/dotnet/msbuild@main/src/MSBuild/Microsoft.Build.xsd",
-                },
-                {
-                    pattern = "**/*.slnx",
-                    systemId = "https://fastly.jsdelivr.net/gh/microsoft/vs-solutionpersistence@main/src/Microsoft.VisualStudio.SolutionPersistence/Serializer/Xml/Slnx.xsd",
-                },
-            },
+            fileAssociations = {},
         },
     },
 })

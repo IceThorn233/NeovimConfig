@@ -31,6 +31,21 @@ return {
         custom_highlights = function(colors)
             return {
                 ["CmpItemMenu"] = { fg = colors.sky },
+                ["HoverBorder"] = { fg = colors.blue },
+                ["CokelineBufferVisible"] = { fg = colors.surface1, bg = colors.mantle },
+                ["CokelineBufferSelected"] = { fg = colors.text, bg = colors.base },
+                ["CokelineCloseButton"] = { fg = colors.surface1, bg = colors.mantle },
+                ["CokelineCloseButtonVisible"] = { fg = colors.surface1, bg = colors.mantle },
+                ["CokelineCloseButtonSelected"] = { fg = colors.red, bg = colors.base },
+                ["CokelineTab"] = { fg = colors.surface1, bg = colors.mantle },
+                ["CokelineTabSelected"] = { fg = colors.sky, bg = colors.base },
+                ["CokelineTabSeparator"] = { fg = colors.surface1, bg = colors.mantle },
+                ["CokelineTabSeparatorSelected"] = { fg = colors.surface1, bg = colors.base },
+                ["CokelineNumbers"] = { fg = colors.subtext0, bg = colors.mantle },
+                ["CokelineNumbersVisible"] = { fg = colors.subtext0, bg = colors.mantle },
+                ["CokelineNumbersSelected"] = { fg = colors.subtext0, bg = colors.base },
+                ["CokelineIndicatorVisible"] = { fg = colors.peach, bg = colors.mantle },
+                ["CokelineIndicatorSelected"] = { fg = colors.peach, bg = colors.base },
             }
         end,
         integrations = {

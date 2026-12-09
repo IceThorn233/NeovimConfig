@@ -6,6 +6,7 @@ local function paste(Register)
     end
 end
 -- Editor
+vim.keymap.set({ "i", "v", "n" }, "<C-x>", "")
 vim.keymap.set({ "n", "i", "x", "o" }, string.char(0x1f), "<C-/>", { remap = true })
 -- vim.keymap.set({ "n", "i", "x", "o" }, ("%s"):format(string.char(0x1b,0x1f)), "<C-A-S-->", { remap = true })
 -- vim.keymap.set({ "n", "i", "x", "o" }, ("%s"):format(string.char(0x1a)), "<ESC>", { noremap = true ,nowait = true})

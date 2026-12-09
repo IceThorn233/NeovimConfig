@@ -1,3 +1,4 @@
+---@type LazySpec
 return {
     {
         "https://github.com/neovim/nvim-lspconfig.git",
@@ -31,7 +32,6 @@ return {
     },
     {
         "https://codeberg.org/mfussenegger/nvim-lint.git",
-        opts = {},
         config = function(_, options)
             require("lint").linters_by_ft = options
             vim.api.nvim_create_autocmd({ "BufWritePost", "BufEnter" }, {
@@ -47,6 +47,30 @@ return {
     },
     {
         "https://github.com/rshkarin/mason-nvim-lint.git",
+        dependencies = {
+            "https://codeberg.org/mfussenegger/nvim-lint.git",
+            "https://github.com/mason-org/mason.nvim.git",
+        },
         opts = {},
+    },
+    {
+        "https://github.com/lewis6991/hover.nvim.git",
+        ---@type Hover.UserConfig
+        opts = {
+            providers = {
+                "hover.providers.lsp",
+                "hover.providers.dap",
+            },
+            preview_opts = {
+                width = 74,
+                height = 15,
+                border = vim.o.winborder,
+            },
+            title = "Hover",
+            preview_window = true,
+        },
+        config = function(_, opts)
+            require("hover").config(opts)
+        end,
     },
 }

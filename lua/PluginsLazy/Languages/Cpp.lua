@@ -9,14 +9,71 @@ return {
             opts["cpp"] = opts["cpp"] or {}
             opts["objc"] = opts["objc"] or {}
             -- table.insert(opts["cmake"], "cmakelint")
-            table.insert(opts["c"], "clangtidy")
-            table.insert(opts["cpp"], "clangtidy")
-            table.insert(opts["objc"], "clangtidy")
-            require("lint").linters["clangtidy"].args = {
+            -- table.insert(opts["c"], "clang-tidy")
+            -- table.insert(opts["cpp"], "clang-tidy")
+            -- table.insert(opts["objc"], "clang-tidy")
+            require("lint").linters["clang-tidy"] = require("lint").linters["clangtidy"]
+            require("lint").linters["clang-tidy"].args = {
                 "--quiet",
+                "--enable-module-headers-parsing",
                 "-p",
                 "build",
             }
+        end,
+    },
+    {
+        "https://github.com/mason-org/mason-lspconfig.nvim.git",
+        optional = true,
+        ---@param opts MasonLspconfigSettings
+        opts = function(_, opts)
+            opts.ensure_installed = opts.ensure_installed or {}
+            -- table.insert(opts.ensure_installed, "clice")
+            vim.lsp.enable({
+                -- "clangd",
+                "clice",
+                -- "ccls",
+            })
+            vim.lsp.config("clangd", {
+                cmd = {
+                    "clangd",
+                    "--background-index",
+                    "--clang-tidy",
+                    "--header-insertion=never",
+                    "--completion-parse=auto",
+                    "--completion-style=bundled",
+                    "--function-arg-placeholders",
+                    "--fallback-style=microsoft",
+                    "--pch-storage=memory",
+                    "--function-arg-placeholders=true",
+                    "--header-insertion=never",
+                    "--experimental-modules-support",
+                },
+                init_options = {
+                    usePlaceholders = true,
+                    clangdFileStatus = true,
+                    completeUnimported = true,
+                },
+            })
+            vim.lsp.config("ccls", {
+                init_options = {
+                    cache = {
+                        directory = ".cache/ccls",
+                    },
+                    index = {
+                        threads = 32,
+                        comments = 2,
+                    },
+                    client = {
+                        snippetSupport = true,
+                    },
+                    compilationDatabaseDirectory = "build",
+                    completion = {
+                        placeholder = true,
+                    },
+                },
+            })
+            -- vim.lsp.config("clice", {
+            -- })
         end,
     },
     {
@@ -80,6 +137,13 @@ return {
         },
     },
     {
+        "https://github.com/ranjithshegde/ccls.nvim.git",
+        opts = {
+            lsp = {
+            },
+        },
+    },
+    {
         "https://github.com/Civitasv/cmake-tools.nvim.git",
         enabled = true,
         dependencies = {
@@ -97,8 +161,8 @@ return {
                 action = "none",
             },
             cmake_executor = {
-                -- name = "terminal",
-                name = "overseer",
+                name = "terminal",
+                -- name = "overseer",
                 opts = {},
             },
             cmake_runner = {
@@ -113,13 +177,11 @@ return {
             },
             cmake_dap_configuration = { -- debug settings for cmake
                 name = "CMakeDebugC",
-                type = "lldb-dap",
+                type = "gdb",
                 request = "launch",
                 stopOnEntry = false,
                 console = "integratedTerminal",
             },
-            -- cmake_virtual_text_support = true, -- Show the target related to current file using virtual text (at right corner)
-            -- cmake_use_scratch_buffer = false, -- A buffer that shows what cmake-tools has done
         },
         config = function(_, opts)
             require("cmake-tools").setup(opts)

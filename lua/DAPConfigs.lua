@@ -6,19 +6,11 @@ local CodeLldb = {
     type = "executable",
     command = "codelldb",
 }
--- ---@type dap.Adapter|dap.AdapterFactory
--- local LldbDap = {
---     type = "executable",
---     command = "lldb-dap",
---     name = "lldb",
--- }
----@type dap.ExecutableAdapter
+---@type dap.Adapter|dap.AdapterFactory
 local LldbDap = {
     type = "executable",
-    command = "/bin/lldb-dap",
-    args = { "--client", "vscode", "-g" },
+    command = "lldb-dap",
     name = "lldb",
-    options = {},
 }
 ---@type dap.Adapter|dap.AdapterFactory
 local Gdb = {
@@ -33,11 +25,12 @@ local NetcoreDbg = {
     command = "netcoredbg",
     args = { "--interpreter=vscode" },
 }
-Dap.adapters.coreclr = NetcoreDbg
-Dap.adapters.lldb = LldbDap
-Dap.adapters.codelldb = CodeLldb
+Dap.adapters["coreclr"] = NetcoreDbg
+Dap.adapters["codelldb"] = CodeLldb
 Dap.adapters["lldb-dap"] = LldbDap
-Dap.adapters.gdb = Gdb
+Dap.adapters["lldb"] = LldbDap
+Dap.adapters["gdb"] = Gdb
+
 return {
     ["CodeLldb"] = CodeLldb,
     ["LldbDap"] = LldbDap,

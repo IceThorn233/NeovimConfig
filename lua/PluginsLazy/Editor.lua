@@ -37,8 +37,8 @@ return {
     },
     {
         "https://github.com/brenoprata10/nvim-highlight-colors.git",
-        envnt = "BufEnter",
-        lazy = true,
+        enabled = true,
+        lazy = false,
         opts = {},
     },
     {
@@ -191,6 +191,7 @@ return {
             "https://github.com/nvim-tree/nvim-web-devicons",
         },
         lazy = false,
+
         opts = {
             source_selector = {
                 winbar = true,
@@ -233,17 +234,19 @@ return {
         },
     },
     {
-        "https://github.com/akinsho/bufferline.nvim.git",
+        "https://github.com/catppuccin/nvim.git",
         dependencies = {
-            "https://github.com/catppuccin/nvim.git",
+            {
+                "https://github.com/akinsho/bufferline.nvim.git",
+            },
         },
-        enabled = true,
         opts = function(_, opts)
             opts.highlights = require("catppuccin.special.bufferline").get_theme()
         end,
     },
     {
         "https://github.com/akinsho/bufferline.nvim.git",
+        enabled = false,
         ---@type bufferline.UserConfig
         opts = {
             options = {
@@ -359,6 +362,11 @@ return {
                     ft = "dap-repl",
                     open = "DapViewToggle",
                 },
+                {
+                    title = "DapDisassembly",
+                    ft = "dap-disassembly",
+                    open = "DapDisasm",
+                },
             },
             ---@type (Edgy.View.Opts|string)[]
             right = {
@@ -366,7 +374,6 @@ return {
                     title = "Find And Replace",
                     ft = "grug-far",
                     open = "GrugFar",
-                    size = { width = 0.3 },
                 },
                 {
                     title = "Neo-Tree Symbols",
@@ -418,6 +425,96 @@ return {
                 end,
             },
         },
+    },
+    {
+        "https://github.com/willothy/nvim-cokeline.git",
+        enabled = true,
+        opts = {
+            show_if_buffers_are_at_least = 0,
+            buffers = {
+                ---@param buffer Buffer
+                filter_valid = function(buffer)
+                    for _, excludeFiletype in ipairs(require("Config.ExcludeFiletypes")) do
+                        if excludeFiletype == buffer.filetype then
+                            return false
+                        end
+                    end
+                    return true
+                end,
+                filter_visible = function(buffer)
+                    for _, excludeFiletype in ipairs(require("Config.ExcludeFiletypes")) do
+                        if excludeFiletype == buffer.filetype then
+                            return false
+                        end
+                    end
+                    return true
+                end,
+                focus_on_delete = "prev",
+                new_buffers_position = "next",
+                delete_on_right_click = true,
+            },
+            mappings = {
+                cycle_prev_next = true,
+                disable_mouse = false,
+            },
+            history = {
+                enabled = false,
+            },
+            pick = {
+                use_filename = true,
+                letters = "asdfghjklqwerzxcvuiopnm",
+            },
+            default_hl = {
+                ---@type nil | string | fun(buffer: Buffer): string
+                fg = function(buffer)
+                    local hlgroups = require("cokeline.hlgroups")
+                    return buffer.is_focused and hlgroups.get_hl_attr("CokelineBufferSelected", "fg")
+                        or hlgroups.get_hl_attr("CokelineBufferVisible", "fg")
+                end,
+                ---@type nil | string | function(buffer: Buffer): string,
+                bg = function(buffer)
+                    local hlgroups = require("cokeline.hlgroups")
+                    return buffer.is_focused and hlgroups.get_hl_attr("CokelineTabSelected", "bg")
+                        or hlgroups.get_hl_attr("CokelineTab", "bg")
+                end,
+            },
+            fill_hl = "CokelineTab",
+            rhs = {},
+            sidebar = {
+                filetype = require("Config.ExcludeFiletypes"),
+                ---@type Component<Buffer>[]
+                components = {
+                    {
+                        text = function(buf)
+                            return buf.filetype:upper()
+                        end,
+                    },
+                },
+            },
+        },
+        config = function(_, opts)
+            local ns = vim.api.nvim_create_namespace("NVimCokeline")
+            vim.api.nvim_set_hl(ns, "CokelineBackground", {})
+            vim.api.nvim_set_hl(ns, "CokelineBufferVisible", {})
+            vim.api.nvim_set_hl(ns, "CokelineBufferSelected", {})
+            vim.api.nvim_set_hl(ns, "CokelineCloseButton", {})
+            vim.api.nvim_set_hl(ns, "CokelineCloseButtonVisible", {})
+            vim.api.nvim_set_hl(ns, "CokelineCloseButtonSelected", {})
+            vim.api.nvim_set_hl(ns, "CokelineTab", {})
+            vim.api.nvim_set_hl(ns, "CokelineTabSelected", {})
+            vim.api.nvim_set_hl(ns, "CokelineTabSeparator", {})
+            vim.api.nvim_set_hl(ns, "CokelineTabSeparatorSelected", {})
+            vim.api.nvim_set_hl(ns, "CokelineNumbers", {})
+            vim.api.nvim_set_hl(ns, "CokelineNumbersVisible", {})
+            vim.api.nvim_set_hl(ns, "CokelineNumbersSelected", {})
+            vim.api.nvim_set_hl(ns, "CokelineIndicatorVisible", {})
+            vim.api.nvim_set_hl(ns, "CokelineIndicatorSelected", {})
+            -- vim.api.nvim_set_hl(ns, "Cokeline", {})
+            -- vim.api.nvim_set_hl(ns, "Cokeline", {})
+            -- vim.api.nvim_set_hl(ns, "Cokeline", {})
+            -- vim.api.nvim_set_hl(ns, "Cokeline", {})
+            require("cokeline").setup(opts)
+        end,
     },
     {
         "https://github.com/nvim-telescope/telescope.nvim.git",
@@ -472,7 +569,6 @@ return {
             extensions = {
                 quickfix = {},
                 dap = {},
-                colorscheme = {},
             },
         },
     },

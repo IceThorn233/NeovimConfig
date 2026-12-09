@@ -4,12 +4,13 @@ return {
         "https://codeberg.org/mfussenegger/nvim-dap.git",
         config = function()
             require("DAPConfigs")
-            vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "DapBreakpoint", linehl = "", numhl = "" })
+            vim.fn.sign_define("DapBreakpoint", { text = "󰝥", texthl = "DapBreakpoint", linehl = "", numhl = "" })
             vim.fn.sign_define(
                 "DapBreakpointCondition",
-                { text = "●", texthl = "DapBreakpointCondition", linehl = "", numhl = "" }
+                { text = "󰝥", texthl = "DapBreakpointCondition", linehl = "", numhl = "" }
             )
             vim.fn.sign_define("DapLogPoint", { text = "◆", texthl = "DapLogPoint", linehl = "", numhl = "" })
+            vim.fn.sign_define("DapBreakpointRejected", { text = "", linehl = "", numhl = "" })
         end,
     },
     {
@@ -171,10 +172,64 @@ return {
         dependencies = {
             "https://github.com/rcarriga/cmp-dap.git",
         },
+        ---@param opts cmp.ConfigSchema
         opts = function(_, opts)
-            require("cmp").setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
+            require("cmp").setup.filetype({
+                "dap-repl",
+                "dapui_watches",
+                "dapui_hover",
+            }, {
                 sources = {
                     { name = "dap" },
+                },
+                mapping = {
+                    ["<DOWN>"] = {
+                        ["i"] = require("cmp").mapping.select_next_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                        ["n"] = require("cmp").mapping.select_next_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                    },
+                    ["<UP>"] = {
+                        ["i"] = require("cmp").mapping.select_prev_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                        ["n"] = require("cmp").mapping.select_prev_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                    },
+                    ["<A-j>"] = {
+                        ["i"] = require("cmp").mapping.select_next_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                        ["n"] = require("cmp").mapping.select_next_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                    },
+                    ["<A-k>"] = {
+                        ["i"] = require("cmp").mapping.select_prev_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                        ["n"] = require("cmp").mapping.select_prev_item({
+                            behavior = require("cmp").SelectBehavior.Insert,
+                        }),
+                    },
+                    ["<A-SPACE>"] = {
+                        ["i"] = require("cmp").mapping.complete(),
+                    },
+                    ["<C-SPACE>"] = {
+                        ["i"] = require("cmp").mapping.close(),
+                        ["n"] = require("cmp").mapping.close(),
+                    },
+                    ["<TAB>"] = {
+                        ["i"] = require("cmp").mapping.confirm({
+                            select = true,
+                        }),
+                        ["n"] = require("cmp").mapping.confirm({
+                            select = true,
+                        }),
+                    },
                 },
             })
         end,

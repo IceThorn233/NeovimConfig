@@ -33,11 +33,16 @@ return {
                     Fallback()
                 end
             end
+            local sTabKeymap = function()
+                if require("luasnip").locally_jumpable(-1) then
+                    require("luasnip").jump(-1)
+                end
+            end
             ---@type cmp.ConfigSchema
             local localOpts = {
                 snippet = {
                     expand = function(args)
-                        require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
+                        require("luasnip").lsp_expand(args.body)
                     end,
                 },
                 window = {
@@ -76,9 +81,10 @@ return {
                         ["i"] = tabKeymap,
                         ["s"] = tabKeymap,
                     },
-                    ["<S-TAB>"] = require("cmp").mapping(function()
-                        require("luasnip").jump(1)
-                    end),
+                    ["<S-TAB>"] = {
+                        ["i"] = sTabKeymap,
+                        ["s"] = sTabKeymap,
+                    },
                     ["<C-n>"] = KeymappingFallback,
                     ["<C-p>"] = KeymappingFallback,
                     ["<C-y>"] = KeymappingFallback,
@@ -98,8 +104,8 @@ return {
                         ---@type vim.CompletedItem
                         vimItem = require("lspkind").cmp_format({
                             maxwidth = {
-                                menu = 30, -- leading text (labelDetails)
-                                abbr = 20, -- actual suggestion item
+                                menu = 20, -- leading text (labelDetails)
+                                abbr = 96, -- actual suggestion item
                             },
                             menu = {
                                 ["buffer"] = "BUF",
@@ -137,16 +143,49 @@ return {
             "https://github.com/hrsh7th/nvim-cmp.git",
         },
         opts = function(_, opts)
+            local cmdlineModeKeymap = {
+                ["<DOWN>"] = {
+                    ["c"] = require("cmp").mapping.select_next_item({
+                        behavior = require("cmp").SelectBehavior.Insert,
+                    }),
+                },
+                ["<UP>"] = {
+                    ["c"] = require("cmp").mapping.select_prev_item({
+                        behavior = require("cmp").SelectBehavior.Insert,
+                    }),
+                },
+                ["<A-j>"] = {
+                    ["c"] = require("cmp").mapping.select_next_item({
+                        behavior = require("cmp").SelectBehavior.Insert,
+                    }),
+                },
+                ["<A-k>"] = {
+                    ["c"] = require("cmp").mapping.select_prev_item({
+                        behavior = require("cmp").SelectBehavior.Insert,
+                    }),
+                },
+                ["<A-SPACE>"] = {
+                    ["c"] = require("cmp").mapping.complete(),
+                },
+                ["<C-SPACE>"] = {
+                    ["c"] = require("cmp").mapping.close(),
+                },
+                ["<TAB>"] = {
+                    ["c"] = require("cmp").mapping.confirm({
+                        select = true,
+                    }),
+                },
+            }
             local localOpts = {
                 [":"] = {
-                    mapping = require("cmp").mapping.preset.cmdline(),
+                    mapping = cmdlineModeKeymap,
                     sources = require("cmp").config.sources({
                         { name = "path" },
                         { name = "cmdline" },
                     }, {}),
                 },
                 [{ "/", "?" }] = {
-                    mapping = require("cmp").mapping.preset.cmdline(),
+                    mapping = cmdlineModeKeymap,
                     sources = {
                         { name = "buffer" },
                     },

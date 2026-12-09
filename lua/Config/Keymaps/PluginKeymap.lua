@@ -186,11 +186,11 @@ else
     vim.keymap.set("n", "<A-S-L>", "<CMD>+tabmove<CR>", { silent = true })
 end
 
--- if HasBDelete then
---     vim.keymap.set({ "n" }, "<C-x>k", "<CMD>Bdelete<CR>", { desc = "Delete buffer" })
--- else
-vim.keymap.set({ "n" }, "<C-x>k", "<CMD>bdelete<CR>", { desc = "Delete buffer" })
--- end
+if HasBDelete then
+    vim.keymap.set({ "n" }, "<C-x>k", "<CMD>Bdelete<CR>", { desc = "Delete buffer" })
+else
+    vim.keymap.set({ "n" }, "<C-x>k", "<CMD>bdelete<CR>", { desc = "Delete buffer" })
+end
 if HasConform then
     vim.keymap.set("n", "<A-o><C-f>", require("conform").format, { desc = "Format", silent = true })
 end
@@ -210,6 +210,7 @@ if HasHover then
         '<CMD>lua require("hover").switch("next")<CR>',
         { desc = "Next Source(hover).", silent = true }
     )
+
 end
 if HasNeogen then
     vim.keymap.set("n", "<C-c><C-g>", require("neogen").generate, { desc = "Generate Doxygen document." })
@@ -383,4 +384,9 @@ else
     vim.keymap.set("n", "<C-S-L>", "<CMD>wincmd <LT><CR>", { silent = true, noremap = true })
     vim.keymap.set("n", "<C-S-J>", "<CMD>wincmd -<CR>", { silent = true, noremap = true })
     vim.keymap.set("n", "<C-S-K>", "<CMD>wincmd +<CR>", { silent = true, noremap = true })
+end
+if pcall(require, "ccls") then
+    vim.keymap.set("n", "gCm", "<CMD>CclsMember<CR>", { silent = true, noremap = true })
+    vim.keymap.set("n", "gCi", "<CMD>CclsIncomingCalls<CR>", { silent = true, noremap = true })
+    vim.keymap.set("n", "gCo", "<CMD>CclsOutgoingCalls<CR>", { silent = true, noremap = true })
 end
