@@ -76,6 +76,7 @@ return {
                         behavior = require("cmp").SelectBehavior.Insert,
                     }),
                     ["<A-SPACE>"] = require("cmp").mapping.complete(),
+                    ["<A-g>"] = require("cmp").mapping.complete(),
                     ["<C-SPACE>"] = require("cmp").mapping.close(),
                     ["<TAB>"] = {
                         ["i"] = tabKeymap,
@@ -165,6 +166,9 @@ return {
                     }),
                 },
                 ["<A-SPACE>"] = {
+                    ["c"] = require("cmp").mapping.complete(),
+                },
+                ["<A-g>"] = {
                     ["c"] = require("cmp").mapping.complete(),
                 },
                 ["<C-SPACE>"] = {

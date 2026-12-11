@@ -521,6 +521,7 @@ return {
         dependencies = {
             {
                 "https://github.com/nvim-telescope/telescope-fzf-native.nvim.git",
+                
                 build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release "
                     .. "&&"
                     .. " cmake --build build --config Release --target install",
@@ -546,7 +547,9 @@ return {
         },
         config = function(_, options)
             require("telescope").setup(options)
-            require("telescope").load_extension("fzf")
+            if not vim.fn.has("win32") then
+                require("telescope").load_extension("fzf")
+            end
         end,
     },
     {
