@@ -210,7 +210,6 @@ if HasHover then
         '<CMD>lua require("hover").switch("next")<CR>',
         { desc = "Next Source(hover).", silent = true }
     )
-
 end
 if HasNeogen then
     vim.keymap.set("n", "<C-c><C-g>", require("neogen").generate, { desc = "Generate Doxygen document." })
@@ -218,6 +217,7 @@ end
 
 vim.keymap.set("n", "gr", LspActions.LspReferences, { desc = "Goto references.", silent = true, noremap = true })
 vim.keymap.set("n", "gd", LspActions.LspDefinitions, { desc = "Goto references.", silent = true, noremap = true })
+vim.keymap.set("n", "gD", LspActions.LspDeclaration, { desc = "Goto Declaration.", silent = true, noremap = true })
 if HasTinyCodeAction then
     vim.keymap.set("n", "<C-c><C-a>", require("tiny-code-action").code_action, { desc = "Code action." })
 else
@@ -389,4 +389,7 @@ if pcall(require, "ccls") then
     vim.keymap.set("n", "gCm", "<CMD>CclsMember<CR>", { silent = true, noremap = true })
     vim.keymap.set("n", "gCi", "<CMD>CclsIncomingCalls<CR>", { silent = true, noremap = true })
     vim.keymap.set("n", "gCo", "<CMD>CclsOutgoingCalls<CR>", { silent = true, noremap = true })
+end
+if pcall(require, "oil") then
+    vim.keymap.set("n", "-", "<CMD>Oil<CR>", { silent = true, noremap = true })
 end

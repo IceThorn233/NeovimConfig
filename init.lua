@@ -16,6 +16,7 @@ require("lazy").setup({
         { import = "PluginsLazy.Code.Task" },
         { import = "PluginsLazy.Languages.Cpp" },
         { import = "PluginsLazy.Languages.Markdown" },
+        -- { import = "PluginsLazy.Languages.CSharp" },
         { import = "PluginsLazy.LanguageServerProtocol.Lsp" },
         { import = "PluginsLazy.LanguageServerProtocol.NVimCmp" },
         -- { import = "PluginsLazy.LanguageServerProtocol.BlinkCmp" },
@@ -25,5 +26,4 @@ require("Config.AutoCommands")
 require("Config.Keymaps.EmacsKeymap")
 require("Config.Keymaps.PluginKeymap")
 require("LSPConfigs")
-vim.cmd.colorscheme("catppuccin-latte")
 vim.cmd.colorscheme("catppuccin-latte")

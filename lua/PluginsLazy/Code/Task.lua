@@ -4,13 +4,29 @@ return {
         "https://codeberg.org/mfussenegger/nvim-dap.git",
         config = function()
             require("DAPConfigs")
-            vim.fn.sign_define("DapBreakpoint", { text = "󰝥", texthl = "DapBreakpoint", linehl = "", numhl = "" })
-            vim.fn.sign_define(
-                "DapBreakpointCondition",
-                { text = "󰝥", texthl = "DapBreakpointCondition", linehl = "", numhl = "" }
-            )
-            vim.fn.sign_define("DapLogPoint", { text = "◆", texthl = "DapLogPoint", linehl = "", numhl = "" })
-            vim.fn.sign_define("DapBreakpointRejected", { text = "", linehl = "", numhl = "" })
+            vim.fn.sign_define("DapBreakpoint", {
+                text = "󰝥",
+                texthl = "DapBreakpoint",
+                linehl = "",
+                numhl = "",
+            })
+            vim.fn.sign_define("DapBreakpointCondition", {
+                text = "󰝥",
+                texthl = "DapBreakpointCondition",
+                linehl = "",
+                numhl = "",
+            })
+            vim.fn.sign_define("DapLogPoint", {
+                text = "◆",
+                texthl = "DapLogPoint",
+                linehl = "",
+                numhl = "",
+            })
+            vim.fn.sign_define("DapBreakpointRejected", {
+                text = "",
+                linehl = "",
+                numhl = "",
+            })
         end,
     },
     {

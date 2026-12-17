@@ -22,6 +22,17 @@ return {
         end,
     },
     {
+        "https://github.com/lewis6991/ts-install.nvim.git",
+        optional = true,
+        opts = function(_, opts)
+            opts.ensure_install = opts.ensure_install or {}
+            table.insert(opts.ensure_install, "c")
+            table.insert(opts.ensure_install, "cpp")
+            table.insert(opts.ensure_install, "lua")
+            table.insert(opts.ensure_install, "cmake")
+        end,
+    },
+    {
         "https://github.com/mason-org/mason-lspconfig.nvim.git",
         optional = true,
         ---@param opts MasonLspconfigSettings
@@ -139,8 +150,7 @@ return {
     {
         "https://github.com/ranjithshegde/ccls.nvim.git",
         opts = {
-            lsp = {
-            },
+            lsp = {},
         },
     },
     {

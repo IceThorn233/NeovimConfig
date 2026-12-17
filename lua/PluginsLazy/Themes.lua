@@ -71,6 +71,7 @@ return {
             neotest = true,
             neogit = true,
             dap = true,
+            mason = true,
             telescope = {
                 enabled = true,
             },

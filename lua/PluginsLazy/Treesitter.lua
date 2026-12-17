@@ -1,3 +1,4 @@
+---@type LazySpec
 return {
     {
         "https://github.com/nvim-treesitter/nvim-treesitter.git",
@@ -18,6 +19,23 @@ return {
                     or vim.filetype.get_option(filetype, option)
             end
         end,
+    },
+    {
+        "https://github.com/lewis6991/ts-install.nvim.git",
+        dependencies = {
+            "https://github.com/nvim-treesitter/nvim-treesitter.git",
+        },
+        opts = {
+            ensure_install = {
+                "lua",
+                "json",
+                "xml",
+                "yaml",
+                "bash",
+                "toml",
+                "zsh",
+            },
+        },
     },
     {
         "https://github.com/HiPhish/rainbow-delimiters.nvim.git",

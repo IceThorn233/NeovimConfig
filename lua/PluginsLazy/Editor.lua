@@ -9,23 +9,6 @@ return {
         },
     },
     {
-        "https://github.com/shrey99sh/lite-ui.git",
-        lazy = false,
-        opts = {
-            theme = "catppuccin", -- see themes below
-            input = {
-                relative = "cursor", -- "cursor" or "editor"
-                border = "rounded",
-                auto_detect_cword = true, -- prefills symbol name for LSP rename
-            },
-            select = {
-                relative = "editor",
-                border = "rounded",
-                show_numbers = true,
-            },
-        },
-    },
-    {
         "CRAG666/betterTerm.nvim",
         opts = {
             -- your options
@@ -40,13 +23,6 @@ return {
         enabled = true,
         lazy = false,
         opts = {},
-    },
-    {
-        "https://github.com/folke/which-key.nvim.git",
-        lazy = false,
-        enabled = false,
-        opts = {},
-        config = function() end,
     },
     {
         "https://github.com/nvim-mini/mini.surround.git",
@@ -116,13 +92,13 @@ return {
         config = function(_, opts)
             require("blink.indent").setup(opts)
         end,
-        enabled = false,
+        enabled = true,
     },
     {
         "https://github.com/shellRaining/hlchunk.nvim.git",
         event = "BufEnter",
         lazy = true,
-        enabled = true,
+        enabled = false,
         opts = {
             chunk = {
                 enable = true,
@@ -184,6 +160,7 @@ return {
     "https://github.com/wsdjeg/bufdel.nvim.git",
     {
         "https://github.com/nvim-neo-tree/neo-tree.nvim.git",
+        enabled = true,
         branch = "v3.x",
         dependencies = {
             "https://github.com/nvim-lua/plenary.nvim",
@@ -196,6 +173,11 @@ return {
             source_selector = {
                 winbar = true,
                 statusline = true,
+                sources = {
+                    { source = "filesystem" },
+                    { source = "git_status" },
+                    { source = "document_symbols" },
+                },
             },
             filesystem = {
                 filtered_items = {
@@ -221,6 +203,21 @@ return {
             },
             clipboard = {
                 sync = "global",
+            },
+        },
+    },
+    {
+        "https://github.com/stevearc/oil.nvim.git",
+        dependencies = "https://github.com/nvim-tree/nvim-web-devicons.git",
+        lazy = false,
+        opts = {
+            default_file_explorer = true,
+            columns = {
+                "icon",
+            },
+            buf_options = {
+                buflisted = false,
+                bufhidden = "hide",
             },
         },
     },
@@ -391,6 +388,14 @@ return {
                         return vim.b[BufferName].neo_tree_source == "filesystem"
                     end,
                 },
+                {
+                    title = "Neo-Tree",
+                    ft = "neo-tree",
+                    open = "Neotree source=dotnet-tree position=right",
+                    filter = function(BufferName)
+                        return vim.b[BufferName].neo_tree_source == "dotnet-tree"
+                    end,
+                },
             },
             top = {},
             ---@type vim.wo
@@ -486,7 +491,7 @@ return {
                 components = {
                     {
                         text = function(buf)
-                            return buf.filetype:upper()
+                            return ("%s%d:%s"):format(buf.is_focused and ">" or "-", buf.index, buf.filetype:upper())
                         end,
                     },
                 },
@@ -521,7 +526,7 @@ return {
         dependencies = {
             {
                 "https://github.com/nvim-telescope/telescope-fzf-native.nvim.git",
-                
+
                 build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release "
                     .. "&&"
                     .. " cmake --build build --config Release --target install",
@@ -554,6 +559,7 @@ return {
     },
     {
         "https://codeberg.org/gi1242/nvim-autosave.git",
+        enabled = false,
         opts = {
             timeout = 0, -- miliseconds
             verbose = true,

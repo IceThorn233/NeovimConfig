@@ -5,7 +5,9 @@ return {
     },
     {
         "https://github.com/mason-org/mason-lspconfig.nvim.git",
-        opts = {},
+        opts = {
+            automatic_enable = false,
+        },
     },
     {
         "https://github.com/L3MON4D3/LuaSnip.git",

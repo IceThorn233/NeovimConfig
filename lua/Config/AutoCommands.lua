@@ -1,8 +1,7 @@
-vim.api.nvim_create_augroup("GitCommit", {
-    clear = true,
-})
 vim.api.nvim_create_autocmd("BufEnter", {
-    group = "GitCommit",
+    group = vim.api.nvim_create_augroup("GitCommit", {
+        clear = true,
+    }),
     pattern = {
         "gitcommit",
     },
@@ -11,7 +10,30 @@ vim.api.nvim_create_autocmd("BufEnter", {
         vim.opt_local.spelllang = "en_us"
     end,
 })
+vim.api.nvim_create_autocmd("BufEnter", {
+    group = vim.api.nvim_create_augroup("OverwriteFiletype", {
+        clear = true,
+    }),
+    callback = function(eventOptions)
+        local owfts = {
+            [ [[.*/.*%.props$]] ] = "msbuild",
+            [ [[.*/.*%.tasks$]] ] = "msbuild",
+            [ [[.*/.*%.targets$]] ] = "msbuild",
+            [ [[.*/.*%.csproj$]] ] = "msbuild",
+            [ [[.*/.*%.vbproj$]] ] = "msbuild",
+            [ [[.*/.*%.fsproj$]] ] = "msbuild",
+        }
+        local bufid = eventOptions.buf
+        local realpath = vim.api.nvim_buf_get_name(bufid)
+        for pattern, filetype in pairs(owfts) do
+            if realpath:match(pattern) ~= nil then
+                vim.bo[bufid].filetype = filetype
+            end
+        end
+    end,
+})
 vim.api.nvim_create_autocmd("VimEnter", {
+    group = vim.api.nvim_create_augroup("SetClipboardAndAutoSave", { clear = true }),
     callback = function()
         local Index = 0
         while Index < vim.fn.argc() do
@@ -32,9 +54,21 @@ vim.api.nvim_create_autocmd("VimEnter", {
         end
         local realpath, _, _ = vim.uv.fs_realpath(vim.fn.getcwd())
         if realpath ~= nil and realpath:match([[^.*/nvim$]]) ~= nil then
-            if pcall(require, "autosave") ~= nil then
+            if pcall(require, "autosave") then
                 require("autosave").disable()
             end
+        end
+    end,
+})
+vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("ConfiguraOnLspAttach", { clear = true }),
+    callback = function(eventArgs)
+        local lspClient = vim.lsp.get_client_by_id(eventArgs.data.client_id)
+        if lspClient and lspClient:supports_method("textDocument/foldingRange") then
+            vim.wo[vim.api.nvim_get_current_win()][0].foldexpr = [[v:lua.vim.lsp.foldexpr()]]
+        end
+        if lspClient and lspClient:supports_method("textDocument/inlayHint") then
+            vim.lsp.inlay_hint.enable(true)
         end
     end,
 })

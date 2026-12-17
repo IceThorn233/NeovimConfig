@@ -38,14 +38,15 @@ vim.o.mousemoveevent = true
 
 -- 启用基于 Tree-sitter 的折叠
 vim.o.foldmethod = "expr"
-vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+-- vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldlevel = 99 -- 默认展开所有
 vim.o.foldenable = true
 vim.o.background = "light"
 
 -- vim.o.guifont = "NeoSpleen,Symbols Nerd Font,LXGW WenKai Mono:h12"
 -- vim.o.guifont = "CEF Fonts CJK Mono,LXGW WenKai Mono,Symbols Nerd Font:h13"
-vim.o.guifont = "Xiaolai Mono,CEF Fonts CJK Mono,LXGW WenKai Mono,Symbols Nerd Font:h14"
+vim.o.guifont = "Annotation Mono,CEF Fonts CJK Mono,LXGW WenKai Mono,Symbols Nerd Font:h11"
+
 -- vim.o.guifont = "monofur,CEF Fonts CJK Mono,LXGW WenKai Mono,Symbols Nerd Font:h13"
 -- vim.opt.clipboard:append("unnamedplus")
 -- vim.o.clipboard = "unnamedplus"
@@ -61,13 +62,15 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 -- require("vim._core.ui2").enable()
 vim.o.splitkeep = "screen"
+vim.treesitter.language.register("xml", { "msbuild" })
 vim.filetype.add({
     extension = {
-        proj = "xml",
-        csproj = "xml",
-        vbproj = "xml",
-        fsproj = "xml",
-        xaml = "xml",
+        ["props"] = "msbuild",
+        ["tasks"] = "msbuild",
+        ["targets"] = "msbuild",
+        ["csproj"] = "msbuild",
+        ["vbproj"] = "msbuild",
+        ["fsproj"] = "msbuild",
     },
     pattern = {
         [ [[.*/lf/lfrc]] ] = "lf",
@@ -82,8 +85,12 @@ vim.filetype.add({
         [ [[.*/tmux/.*%.conf]] ] = "tmux",
         [ [[.*/tmux/.*%.tmux]] ] = "tmux",
         [ [[.*/foot/.*%.ini]] ] = "conf",
-        [ [[.*/.*%.props]] ] = "xml",
-        [ [[.*/.*%.target]] ] = "xml",
+        [ [[.*/.*%.props]] ] = "msbuild",
+        [ [[.*/.*%.tasks]] ] = "msbuild",
+        [ [[.*/.*%.targets]] ] = "msbuild",
+        [ [[.*/.*%.csproj]] ] = "msbuild",
+        [ [[.*/.*%.vbproj]] ] = "msbuild",
+        [ [[.*/.*%.fsproj]] ] = "msbuild",
     },
 })
 vim.api.nvim_create_user_command("NvimEditConfiguration", function(_)

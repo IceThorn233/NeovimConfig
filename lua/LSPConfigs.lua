@@ -20,6 +20,7 @@ vim.lsp.enable({
     "lemminx",
     "neocmake",
     "yamlls",
+    "msbuild_project_tools_server",
 })
 vim.lsp.config("bashls", {
     filetypes = {
@@ -31,58 +32,42 @@ vim.lsp.config("bashls", {
     },
 })
 vim.api.nvim_set_hl(0, "@lsp.mod.inactive", { link = "Comment", default = true })
--- vim.api.nvim_create_autocmd("LspAttach", {
---     callback = function(args)
---         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
---         if client.name ~= "clice" then
---             return
---         end
---         vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
---         -- `import ` completes module names.
---         vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
---         local group = vim.api.nvim_create_augroup("clice-highlight-" .. args.buf, {})
---         vim.api.nvim_create_autocmd(
---             "CursorHold",
---             { group = group, buffer = args.buf, callback = vim.lsp.buf.document_highlight }
---         )
---         vim.api.nvim_create_autocmd(
---             "CursorMoved",
---             { group = group, buffer = args.buf, callback = vim.lsp.buf.clear_references }
---         )
---     end,
--- })
-
 vim.lsp.config("emmylua_ls", {
-    on_init = function(Client)
+    on_init = function(client)
         -- If the workspace has its own emmylua_ls/lua_ls config file, defer to it.
-        if Client.workspace_folders then
-            local path = Client.workspace_folders[1].name
+        if client.workspace_folders then
+            local path = client.workspace_folders[1].name
             if
                 path ~= vim.fn.stdpath("config")
                 and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc"))
             then
                 return
             end
-            Client.config.settings = {}
+            if (vim.uv.fs_realpath(path) or ""):match([[^.*nvim.?$]]) then
+                client.config.settings.emmylua = {
+                    runtime = {
+                        version = "LuaJIT",
+                        requirePattern = {
+                            "lua/?.lua",
+                            "lua/?/init.lua",
+                        },
+                    },
+                    diagnostics = {
+                        globals = { "vim" },
+                    },
+                    -- Make the server aware of Neovim runtime files
+                    workspace = {
+                        checkThirdParty = false,
+                        library = vim.api.nvim_get_runtime_file("", true),
+                    },
+                }
+            end
         end
     end,
     settings = {
         emmylua = {
             completion = {
                 autoRequire = false,
-            },
-            runtime = {
-                version = "LuaJIT",
-                requirePattern = {
-                    "lua/?.lua",
-                    "lua/?/init.lua",
-                },
-            },
-            diagnostics = {
-                globals = { "vim" },
-            },
-            workspace = {
-                library = vim.api.nvim_get_runtime_file("", true),
             },
         },
     },
@@ -97,25 +82,23 @@ vim.lsp.config("lua_ls", {
             then
                 return
             end
+            if (vim.uv.fs_realpath(path) or ""):match([[^.*nvim.?$]]) then
+                client.config.settings.Lua = {
+                    runtime = {
+                        version = "LuaJIT",
+                        path = {
+                            "lua/?.lua",
+                            "lua/?/init.lua",
+                        },
+                    },
+                    -- Make the server aware of Neovim runtime files
+                    workspace = {
+                        checkThirdParty = false,
+                        library = vim.api.nvim_get_runtime_file("", true),
+                    },
+                }
+            end
         end
-
-        client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
-            runtime = {
-                version = "LuaJIT",
-                path = {
-                    "lua/?.lua",
-                    "lua/?/init.lua",
-                },
-            },
-            -- Make the server aware of Neovim runtime files
-            workspace = {
-                checkThirdParty = false,
-                library = {
-                    vim.env.VIMRUNTIME,
-                    vim.api.nvim_get_runtime_file("", false)[0],
-                },
-            },
-        })
     end,
     settings = {
         Lua = {
@@ -191,7 +174,12 @@ vim.lsp.config("lemminx", {
             validation = {
                 enable = false,
             },
-            fileAssociations = {},
+            fileAssociations = {
+                {
+                    pattern = "**/*.slnx",
+                    systemId = "https://fastly.jsdelivr.net/gh/microsoft/vs-solutionpersistence@main/src/Microsoft.VisualStudio.SolutionPersistence/Serializer/Xml/Slnx.xsd",
+                },
+            },
         },
     },
 })
@@ -301,5 +289,8 @@ vim.lsp.config("jsonls", {
             },
         },
     },
+})
+vim.lsp.config("msbuild_project_tools_server", {
+    cmd = { "MSBuildProjectTools.LanguageServer.Host" },
 })
 vim.lsp.log.set_level(vim.log.levels.OFF)

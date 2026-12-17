@@ -1,23 +1,19 @@
 local API = {}
 
 if pcall(require, "telescope") then
-    API.LspReferences = require("telescope.builtin").lsp_references
+    local t = require("telescope.builtin")
+    API.LspDefinitions = t.lsp_definitions
+    API.LspReferences = t.lsp_references
 elseif pcall(require, "fzf-lua") then
     local FzfLua = require("fzf-lua")
     API.LspReferences = FzfLua.lsp_references
-else
-    API.LspReferences = vim.lsp.buf.references
-end
-
-if pcall(require, "telescope") then
-    API.LspDefinitions = require("telescope.builtin").lsp_definitions
-elseif pcall(require, "fzf-lua") then
-    local FzfLua = require("fzf-lua")
     API.LspDefinitions = FzfLua.lsp_definitions
 else
+    API.LspReferences = vim.lsp.buf.references
     API.LspDefinitions = vim.lsp.buf.definition
 end
 
+API.LspDeclaration = vim.lsp.buf.declaration
 if pcall(require, "inc_rename") then
     API.LspRename = function()
         return ":IncRename " .. vim.fn.expand("<cword>")
